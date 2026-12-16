@@ -17,6 +17,8 @@
       --primary-hover: #2563eb;
       --accent: #10b981;
       --pro: #a855f7;
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
       --warning: #f59e0b;
       --danger: #ef4444;
       --text: #f8fafc;
@@ -366,6 +368,14 @@
       display: none;
     }
 
+    .status-msg {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 8px;
+      display: none;
+    }
+
     .whatsapp-btn {
       width: 100%;
       background: #25d366;
@@ -382,6 +392,24 @@
     }
 
     .whatsapp-btn:hover { background: #1ebe5d; }
+
+    .discord-btn {
+      width: 100%;
+      background: var(--discord);
+      color: #ffffff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.03rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .discord-btn:hover { background: var(--discord-hover); }
+    .discord-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
     .summary-list {
       list-style: none;
@@ -436,7 +464,7 @@
       <span class="badge" id="heroBadge">اطلب ديمو تجريبي لموقعك قبل الشراء</span>
       <h1 id="heroTitle">اختر مستوى الدقة والميزانية واطلب موقعك فوراً</h1>
       <p id="heroSubtitle">
-        باقة خفيفة من 0 إلى 25 دولار، أو باقة أقصى دقة (Max Precision) من 25 إلى 100 دولار. حدد إضافاتك، اطلب ديمو تجريبي أو نشر كامل على جوجل، وأرسل طلبك مباشرة على واتساب.
+        باقة خفيفة من 0 إلى 25 دولار، أو باقة أقصى دقة (Max Precision) من 25 إلى 100 دولار. حدد إضافاتك، اطلب ديمو تجريبي أو نشر كامل على جوجل، وأرسل طلبك مباشرة على واتساب أو ديسكورد.
       </p>
     </div>
   </section>
@@ -500,6 +528,10 @@
             <input type="text" id="clientName" class="form-control" placeholder="مثال: متجر الأمل">
           </div>
           <div class="form-group">
+            <label for="clientContact" id="lblContact">حسابك على ديسكورد أو رقم للتواصل (اختياري)</label>
+            <input type="text" id="clientContact" class="form-control" placeholder="مثال: username#0000 أو @username">
+          </div>
+          <div class="form-group">
             <label for="projectDesc" id="lblDesc">تفاصيل الموقع أو الديمو المطلوب</label>
             <textarea id="projectDesc" class="form-control" placeholder="اكتب فكرة الموقع أو الألوان أو الأقسام التي تفضلها..."></textarea>
           </div>
@@ -526,6 +558,12 @@
         <button type="button" class="whatsapp-btn" id="sendWhatsappBtn">
           <span id="sendBtnText">إرسال الطلب عبر واتساب</span>
         </button>
+
+        <button type="button" class="discord-btn" id="sendDiscordBtn">
+          <span id="discordBtnText">إرسال الطلب عبر Discord</span>
+        </button>
+
+        <div class="status-msg" id="discordStatus"></div>
       </aside>
     </div>
   </section>
@@ -539,7 +577,10 @@
   <script>
     const CONFIG = {
       whatsappNumber: '201110246529',
-      // Approximate conversion from USD to other currencies
+      discordUserId: '1426318759710162975',
+      // ضع رابط Discord Webhook الخاص بروم الطلبات في سيرفرك هنا ليرسل الطلب تلقائياً بدون تدخل العميل
+      // مثال: 'https://discord.com/api/webhooks/123456789/abcdef...'
+      discordWebhookUrl: '',
       usdToCurrency: {
         USD: { symbolAr: '$', symbolEn: '$', rateFromUsd: 1, decimals: 0 },
         EGP: { symbolAr: 'ج.م', symbolEn: 'EGP', rateFromUsd: 50, decimals: 0 },
@@ -670,7 +711,7 @@
         brandTitle: 'كود ويب | Code Web',
         heroBadge: 'اطلب ديمو تجريبي لموقعك قبل الشراء',
         heroTitle: 'اختر مستوى الدقة والميزانية واطلب موقعك فوراً',
-        heroSubtitle: 'باقة خفيفة من 0 إلى 25 دولار، أو باقة أقصى دقة (Max Precision) من 25 إلى 100 دولار. حدد إضافاتك، اطلب ديمو تجريبي أو نشر كامل على جوجل، وأرسل طلبك مباشرة على واتساب.',
+        heroSubtitle: 'باقة خفيفة من 0 إلى 25 دولار، أو باقة أقصى دقة (Max Precision) من 25 إلى 100 دولار. حدد إضافاتك، اطلب ديمو تجريبي أو نشر كامل على جوجل، وأرسل طلبك مباشرة على واتساب أو ديسكورد.',
         step1Title: 'اختر مستوى الباقة ونطاق السعر',
         step2Title: 'هل تريد ديمو تجريبي أولاً أم تنفيذ مباشر؟',
         step3Title: 'اختر نوع الموقع',
@@ -679,12 +720,18 @@
         step6Title: 'بيانات مشروعك',
         lblName: 'اسمك أو اسم المشروع / الشركة',
         phName: 'مثال: متجر الأمل',
+        lblContact: 'حسابك على ديسكورد أو وسيلة تواصل (مهم لطلبات Discord)',
+        phContact: 'مثال: @username أو رقم واتساب',
         lblDesc: 'تفاصيل الموقع أو الديمو المطلوب',
         phDesc: 'اكتب فكرة الموقع أو الألوان أو الأقسام التي تفضلها...',
         summaryHeading: 'ملخص الطلب وتحديد السعر',
         rangeLabel: 'النطاق المسموح لاختياراتك الحالية:',
         lblBudget: 'اكتب السعر الذي يناسبك ضمن النطاق المحدد:',
         sendBtnText: 'إرسال الطلب عبر واتساب',
+        discordBtnText: 'إرسال الطلب عبر Discord',
+        discordSending: 'جاري إرسال طلبك إلى Discord...',
+        discordSentAuto: 'تم إرسال تفاصيل طلبك تلقائياً إلى سيرفر Discord بنجاح!',
+        discordCopiedFallback: 'تم نسخ تفاصيل طلبك تلقائياً! الصقها الآن في محادثة Discord.',
         footerText: '© كود ويب (Code Web) — تصميم وتطوير مواقع احترافية.',
         sumTier: 'الباقة:',
         sumMode: 'نوع الطلب:',
@@ -700,7 +747,7 @@
         brandTitle: 'Code Web | كود ويب',
         heroBadge: 'Request a Live Demo Before Buying',
         heroTitle: 'Pick Your Precision Tier, Set Budget & Order',
-        heroSubtitle: 'Lite tier from $0 to $25, or Max Precision from $25 to $100. Choose add-ons, request a demo or full Google publishing, and send via WhatsApp.',
+        heroSubtitle: 'Lite tier from $0 to $25, or Max Precision from $25 to $100. Choose add-ons, request a demo or full Google publishing, and send via WhatsApp or Discord.',
         step1Title: 'Select Package Tier & Price Range',
         step2Title: 'Demo First or Direct Build?',
         step3Title: 'Choose Website Type',
@@ -709,12 +756,18 @@
         step6Title: 'Your Project Details',
         lblName: 'Your Name or Business / Brand Name',
         phName: 'e.g. Al-Amal Store',
+        lblContact: 'Your Discord Username or Contact (Recommended for Discord orders)',
+        phContact: 'e.g. @username or WhatsApp number',
         lblDesc: 'Describe your website or demo idea',
         phDesc: 'Write your site idea, preferred colors, or sections...',
         summaryHeading: 'Order Summary & Budget',
         rangeLabel: 'Allowed range for your current selections:',
         lblBudget: 'Enter your price within the allowed range:',
         sendBtnText: 'Send Order via WhatsApp',
+        discordBtnText: 'Send Order via Discord',
+        discordSending: 'Sending your order to Discord...',
+        discordSentAuto: 'Your order details were sent automatically to Discord!',
+        discordCopiedFallback: 'Order summary copied! Paste it in the Discord chat now.',
         footerText: '© Code Web (كود ويب) — Fast, Modern Website Design & Development.',
         sumTier: 'Tier:',
         sumMode: 'Mode:',
@@ -773,14 +826,12 @@
       const pubAdd = pubObj ? (state.tier === 'max' ? pubObj.maxUsd : pubObj.liteUsd) : 0;
 
       if (state.tier === 'lite') {
-        // Range is strictly 0 to 25 USD; selected options lift the minimum up to 20 USD max
         const minUsd = Math.min(20, tierObj.minUsd + typeAdd + pubAdd + addonsUsd);
-        const maxUsd = tierObj.maxUsd; // 25 USD
+        const maxUsd = tierObj.maxUsd;
         return { minUsd, maxUsd };
       } else {
-        // Max Precision range is 25 to 100 USD; selected options lift the minimum from 25 up to 90 USD max
         const minUsd = Math.min(90, tierObj.minUsd + typeAdd + pubAdd + addonsUsd);
-        const maxUsd = tierObj.maxUsd; // 100 USD
+        const maxUsd = tierObj.maxUsd;
         return { minUsd, maxUsd };
       }
     }
@@ -803,12 +854,15 @@
       document.getElementById('step6Title').textContent = t.step6Title;
       document.getElementById('lblName').textContent = t.lblName;
       document.getElementById('clientName').placeholder = t.phName;
+      document.getElementById('lblContact').textContent = t.lblContact;
+      document.getElementById('clientContact').placeholder = t.phContact;
       document.getElementById('lblDesc').textContent = t.lblDesc;
       document.getElementById('projectDesc').placeholder = t.phDesc;
       document.getElementById('summaryHeading').textContent = t.summaryHeading;
       document.getElementById('rangeLabel').textContent = t.rangeLabel;
       document.getElementById('lblBudget').textContent = t.lblBudget;
       document.getElementById('sendBtnText').textContent = t.sendBtnText;
+      document.getElementById('discordBtnText').textContent = t.discordBtnText;
       document.getElementById('footerText').textContent = t.footerText;
 
       // Tiers
@@ -919,22 +973,11 @@
       renderAll();
     }
 
-    document.getElementById('langToggle').addEventListener('click', () => {
-      state.lang = state.lang === 'ar' ? 'en' : 'ar';
-      document.getElementById('clientBudget').value = '';
-      renderAll();
-    });
-
-    document.getElementById('currencySelect').addEventListener('change', (e) => {
-      state.currency = e.target.value;
-      document.getElementById('clientBudget').value = '';
-      renderAll();
-    });
-
-    document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+    function validateAndBuildOrder() {
       const t = TEXT[state.lang];
       const errBox = document.getElementById('budgetError');
       const nameVal = document.getElementById('clientName').value.trim();
+      const contactVal = document.getElementById('clientContact').value.trim();
       const descVal = document.getElementById('projectDesc').value.trim();
       const { minUsd, maxUsd } = getUsdRange();
       const minCurNum = fromUsd(minUsd);
@@ -945,14 +988,14 @@
         errBox.textContent = t.errName;
         errBox.style.display = 'block';
         document.getElementById('clientName').focus();
-        return;
+        return null;
       }
 
       if (Number.isNaN(userPrice) || userPrice < minCurNum || userPrice > maxCurNum) {
         errBox.textContent = `${t.errRange} ${formatCurrency(minCurNum)} – ${formatCurrency(maxCurNum)}`;
         errBox.style.display = 'block';
         document.getElementById('clientBudget').focus();
-        return;
+        return null;
       }
 
       errBox.style.display = 'none';
@@ -971,6 +1014,7 @@
           `💎 *الباقة:* ${tierObj.titleAr}\n` +
           `📌 *نوع الطلب:* ${modeObj.titleAr}\n` +
           `👤 *الاسم / المشروع:* ${nameVal}\n` +
+          (contactVal ? `💬 *حساب التواصل:* ${contactVal}\n` : '') +
           `🌐 *نوع الموقع:* ${typeObj.titleAr}\n` +
           `✨ *الإضافات:*\n${feats || '- بدون إضافات'}\n` +
           `🚀 *النشر:* ${pubObj.titleAr}\n` +
@@ -981,6 +1025,7 @@
           `💎 *Tier:* ${tierObj.titleEn}\n` +
           `📌 *Order Mode:* ${modeObj.titleEn}\n` +
           `👤 *Name / Project:* ${nameVal}\n` +
+          (contactVal ? `💬 *Contact / Discord:* ${contactVal}\n` : '') +
           `🌐 *Website Type:* ${typeObj.titleEn}\n` +
           `✨ *Add-Ons:*\n${feats || '- None'}\n` +
           `🚀 *Publishing:* ${pubObj.titleEn}\n` +
@@ -988,7 +1033,71 @@
           `💵 *Proposed Budget:* ${formatCurrency(userPrice)}\n` +
           (descVal ? `📝 *Notes:* ${descVal}\n` : '');
 
-      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+      return { message, nameVal, contactVal, userPrice };
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      document.getElementById('clientBudget').value = '';
+      renderAll();
+    });
+
+    document.getElementById('currencySelect').addEventListener('change', (e) => {
+      state.currency = e.target.value;
+      document.getElementById('clientBudget').value = '';
+      renderAll();
+    });
+
+    document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+      const order = validateAndBuildOrder();
+      if (!order) return;
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(order.message)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('sendDiscordBtn').addEventListener('click', async () => {
+      const t = TEXT[state.lang];
+      const order = validateAndBuildOrder();
+      if (!order) return;
+
+      const statusBox = document.getElementById('discordStatus');
+      const discordBtn = document.getElementById('sendDiscordBtn');
+      const discordBtnText = document.getElementById('discordBtnText');
+
+      // 1) الإرسال التلقائي المباشر عبر Discord Webhook إذا تم وضع الرابط في CONFIG
+      if (CONFIG.discordWebhookUrl && CONFIG.discordWebhookUrl.startsWith('https://')) {
+        discordBtn.disabled = true;
+        discordBtnText.textContent = t.discordSending;
+        try {
+          const res = await fetch(CONFIG.discordWebhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              content: `<@${CONFIG.discordUserId}>\n${order.message}`
+            })
+          });
+          if (res.ok) {
+            statusBox.textContent = t.discordSentAuto;
+            statusBox.style.display = 'block';
+            discordBtn.disabled = false;
+            discordBtnText.textContent = t.discordBtnText;
+            return;
+          }
+        } catch (err) {
+          // في حالة فشل الشبكة ننتقل للنسخ والفتح المباشر تلقائياً
+        }
+        discordBtn.disabled = false;
+        discordBtnText.textContent = t.discordBtnText;
+      }
+
+      // 2) بديل تلقائي: نسخ تفاصيل الطلب كاملة وفتح حسابك على Discord
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(order.message);
+        } catch (e) {}
+      }
+      statusBox.textContent = t.discordCopiedFallback;
+      statusBox.style.display = 'block';
+      window.open(`https://discord.com/users/${CONFIG.discordUserId}`, '_blank', 'noopener,noreferrer');
     });
 
     renderAll();
