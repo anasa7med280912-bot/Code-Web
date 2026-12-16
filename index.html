@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كود ويب | Code Web - صمّم واطلب موقعك الاحترافي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: #26324d;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select, button.control-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    select:hover, button.control-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(59, 130, 246, 0.16), transparent 60%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Builder Section */
+    .builder-section {
+      padding: 30px 0 80px;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .builder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.2);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Option Cards */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .option-item {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .option-item:hover {
+      border-color: #475569;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .option-item h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .option-item p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .min-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Checkboxes */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .feature-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .feature-box.checked {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .feature-box input {
+      margin-top: 4px;
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .feature-info strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .feature-info span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Inputs */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    textarea.form-control {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    /* Summary Sticky Panel */
+    .summary-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .min-price-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .min-price-banner small {
+      display: block;
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .min-price-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: #25d366;
+      color: #062814;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      transition: 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe5d;
+      transform: translateY(-1px);
+    }
+
+    .summary-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .summary-list li strong {
+      color: var(--text);
+      text-align: end;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span id="brandTitle">كود ويب | Code Web</span>
+      </a>
+      <div class="controls">
+        <select id="currencySelect" aria-label="Currency">
+          <option value="EGP">جنيه مصري (EGP)</option>
+          <option value="USD">دولار أمريكي (USD)</option>
+          <option value="SAR">ريال سعودي (SAR)</option>
+          <option value="AED">درهم إماراتي (AED)</option>
+        </select>
+        <button type="button" class="control-btn" id="langToggle">English</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="badge" id="heroBadge">اطلب ديمو تجريبي لموقعك قبل الشراء</span>
+      <h1 id="heroTitle">صمّم موقعك الاحترافي وحدد ميزانيتك بنفسك</h1>
+      <p id="heroSubtitle">
+        اختر نوع الموقع والمميزات التي تحتاجها، حدد السعر المناسب لك بناءً على اختياراتك، واطلب نسخة تجريبية (Demo) أو تنفيذ ونشر كامل على جوجل بضغطة زر عبر واتساب.
+      </p>
+      <div class="hero-actions">
+        <a href="#builder" class="btn-primary" id="heroCta1">ابدأ تصميم طلبك الآن</a>
+        <a href="#builder" onclick="selectOrderMode('demo')" class="btn-secondary" id="heroCta2">اطلب ديمو تجريبي أولاً</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="builder-section" id="builder">
+    <div class="container builder-grid">
+
+      <!-- Left / Main Builder Form -->
+      <div>
+        <!-- Step 1: Order Mode -->
+        <div class="card">
+          <div class="step-title">
+            <span class="step-num">1</span>
+            <span id="step1Title">كيف تحب أن نبدأ؟</span>
+          </div>
+          <div class="options-grid" id="modeOptions"></div>
+        </div>
+
+        <!-- Step 2: Website Type -->
+        <div class="card">
+          <div class="step-title">
+            <span class="step-num">2</span>
+            <span id="step2Title">اختر نوع الموقع المطلوب</span>
+          </div>
+          <div class="options-grid" id="siteTypeOptions"></div>
+        </div>
+
+        <!-- Step 3: Extra Features -->
+        <div class="card">
+          <div class="step-title">
+            <span class="step-num">3</span>
+            <span id="step3Title">اختر المميزات الإضافية (كل ميزة ترفع الحد الأدنى المناسب)</span>
+          </div>
+          <div class="features-grid" id="featuresList"></div>
+        </div>
+
+        <!-- Step 4: Hosting & Publishing -->
+        <div class="card">
+          <div class="step-title">
+            <span class="step-num">4</span>
+            <span id="step4Title">نشر الموقع على الإنترنت وجوجل</span>
+          </div>
+          <div class="options-grid" id="publishOptions"></div>
+        </div>
+
+        <!-- Step 5: Project Info -->
+        <div class="card">
+          <div class="step-title">
+            <span class="step-num">5</span>
+            <span id="step5Title">بيانات مشروعك</span>
+          </div>
+          <div class="form-group">
+            <label for="clientName" id="lblName">اسمك أو اسم المشروع / الشركة</label>
+            <input type="text" id="clientName" class="form-control" placeholder="مثال: شركة النور للتجارة">
+          </div>
+          <div class="form-group">
+            <label for="projectDesc" id="lblDesc">اشرح باختصار فكرة الموقع أو الألوان والأقسام التي تريدها</label>
+            <textarea id="projectDesc" class="form-control" placeholder="مثال: أريد موقع لعرض منتجاتي مع زر طلب مباشر على واتساب..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right / Sticky Summary & Budget -->
+      <aside class="summary-card">
+        <h3 id="summaryHeading" style="font-size: 1.2rem; font-weight: 800; margin-bottom: 12px;">ملخص طلبك وميزانيتك</h3>
+        <ul class="summary-list" id="summaryList"></ul>
+
+        <div class="min-price-banner">
+          <small id="minPriceLabel">الحد الأدنى المنطقي لاختياراتك الحالية:</small>
+          <div class="min-price-value" id="minPriceDisplay">250 ج.م</div>
+        </div>
+
+        <div class="form-group">
+          <label for="clientBudget" id="lblBudget">اكتب السعر / الميزانية التي تقترحها (لا تقل عن الحد الأدنى):</label>
+          <input type="number" id="clientBudget" class="form-control" min="250" step="10">
+          <div class="error-msg" id="budgetError"></div>
+        </div>
+
+        <button type="button" class="whatsapp-btn" id="sendWhatsappBtn">
+          <span id="sendBtnText">إرسال الطلب عبر واتساب الآن</span>
+        </button>
+      </aside>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p id="footerText">© كود ويب (Code Web) — تصميم وتطوير مواقع احترافية بسرعة وجودة عالية.</p>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      whatsappNumber: '201110246529',
+      rates: {
+        EGP: { symbolAr: 'ج.م', symbolEn: 'EGP', rate: 1, roundTo: 10 },
+        USD: { symbolAr: '$', symbolEn: 'USD', rate: 0.02, roundTo: 1 },
+        SAR: { symbolAr: 'ر.س', symbolEn: 'SAR', rate: 0.075, roundTo: 5 },
+        AED: { symbolAr: 'د.إ', symbolEn: 'AED', rate: 0.074, roundTo: 5 }
+      }
+    };
+
+    const DATA = {
+      modes: [
+        {
+          id: 'demo',
+          titleAr: 'طلب ديمو تجريبي أولاً',
+          titleEn: 'Request a Demo First',
+          descAr: 'نصمم لك نموذجاً مبدئياً ترى به شكل موقعك قبل الشراء النهائي.',
+          descEn: 'We build a working preview first so you see your site before buying.',
+          tagAr: 'معاينة قبل الدفع',
+          tagEn: 'Preview First',
+          addEgp: 0
+        },
+        {
+          id: 'full',
+          titleAr: 'تنفيذ الموقع بالكامل مباشرة',
+          titleEn: 'Full Website Build',
+          descAr: 'نبدأ فوراً في تصميم وبرمجة موقعك النهائي وتسليمه في أسرع وقت.',
+          descEn: 'Start building and delivering your final website right away.',
+          tagAr: 'تنفيذ مباشر',
+          tagEn: 'Direct Build',
+          addEgp: 0
+        }
+      ],
+      siteTypes: [
+        {
+          id: 'landing',
+          titleAr: 'صفحة هبوط سريعة (Landing Page)',
+          titleEn: 'High-Converting Landing Page',
+          descAr: 'صفحة واحدة مركزة لعرض منتج أو خدمة وجلب عملاء على واتساب.',
+          descEn: 'Single focused page to showcase an offer and convert leads.',
+          minEgp: 250
+        },
+        {
+          id: 'company',
+          titleAr: 'موقع تعريفي لشركة أو عيادة',
+          titleEn: 'Business / Clinic Website',
+          descAr: 'عدة أقسام احترافية (من نحن، خدماتنا، أعمالنا، تواصل معنا).',
+          descEn: 'Multi-section site (About, Services, Portfolio, Contact).',
+          minEgp: 400
+        },
+        {
+          id: 'store',
+          titleAr: 'متجر إلكتروني / كتالوج منتجات',
+          titleEn: 'Online Store / Product Catalog',
+          descAr: 'عرض المنتجات بالصور والأسعار وسلة طلبات ترسل لواتساب.',
+          descEn: 'Product catalog with prices and direct WhatsApp checkout.',
+          minEgp: 550
+        },
+        {
+          id: 'custom',
+          titleAr: 'أداة ويب أو فكرة مخصصة',
+          titleEn: 'Custom Web Tool / Idea',
+          descAr: 'حاسبة، نظام حجز، أو فكرة موقع خاص حسب طلبك.',
+          descEn: 'Calculator, booking flow, or custom web application.',
+          minEgp: 500
+        }
+      ],
+      features: [
+        { id: 'whatsapp_order', ar: 'ربط طلبات وحجز مباشر مع واتساب', en: 'Direct WhatsApp Order/Booking Integration', addEgp: 50 },
+        { id: 'bilingual', ar: 'دعم لغتين (عربي + إنجليزي)', en: 'Bilingual Support (Arabic + English)', addEgp: 100 },
+        { id: 'seo_google', ar: 'تهيئة للظهور في بحث جوجل (SEO)', en: 'Google Search SEO Setup', addEgp: 80 },
+        { id: 'gallery', ar: 'معرض صور / أعمال تفاعلي', en: 'Interactive Photo / Portfolio Gallery', addEgp: 60 },
+        { id: 'calculator', ar: 'حاسبة أسعار أو نموذج تفاعلي للعملاء', en: 'Interactive Price Calculator / Smart Form', addEgp: 100 },
+        { id: 'speed_pro', ar: 'تصميم فائق السرعة ومتجاوب مع كل الشاشات', en: 'Ultra-Fast Mobile-First Optimization', addEgp: 50 }
+      ],
+      publishModes: [
+        {
+          id: 'we_publish',
+          titleAr: 'انشروا لي الموقع على جوجل والإنترنت',
+          titleEn: 'Publish & Host It For Me (Google Ready)',
+          descAr: 'لا خبرة تقنية؟ نرفع لك الموقع على رابط شغال ونربطه بجوجل بالكامل.',
+          descEn: 'No tech skills needed — we host your site live and submit it to Google.',
+          addEgp: 100
+        },
+        {
+          id: 'self_publish',
+          titleAr: 'أستلم الملفات وأنشره بنفسي',
+          titleEn: 'Send Me the Files (Self-Host)',
+          descAr: 'تستلم كود وملفات الموقع جاهزة لترفعها على استضافتك بنفسك.',
+          descEn: 'Receive clean ready-to-deploy files to host on your own.',
+          addEgp: 0
+        }
+      ]
+    };
+
+    const TEXT = {
+      ar: {
+        langBtn: 'English',
+        brandTitle: 'كود ويب | Code Web',
+        heroBadge: 'اطلب ديمو تجريبي لموقعك قبل الشراء',
+        heroTitle: 'صمّم موقعك الاحترافي وحدد ميزانيتك بنفسك',
+        heroSubtitle: 'اختر نوع الموقع والمميزات التي تحتاجها، حدد السعر المناسب لك بناءً على اختياراتك، واطلب نسخة تجريبية (Demo) أو تنفيذ ونشر كامل على جوجل بضغطة زر عبر واتساب.',
+        heroCta1: 'ابدأ تصميم طلبك الآن',
+        heroCta2: 'اطلب ديمو تجريبي أولاً',
+        step1Title: 'كيف تحب أن نبدأ؟',
+        step2Title: 'اختر نوع الموقع المطلوب',
+        step3Title: 'اختر المميزات الإضافية (كل ميزة ترفع الحد الأدنى المناسب)',
+        step4Title: 'نشر الموقع على الإنترنت وجوجل',
+        step5Title: 'بيانات مشروعك',
+        lblName: 'اسمك أو اسم المشروع / الشركة',
+        phName: 'مثال: شركة النور للتجارة',
+        lblDesc: 'اشرح باختصار فكرة الموقع أو الألوان والأقسام التي تريدها',
+        phDesc: 'مثال: أريد موقع لعرض منتجاتي مع زر طلب مباشر على واتساب...',
+        summaryHeading: 'ملخص طلبك وميزانيتك',
+        minPriceLabel: 'الحد الأدنى المنطقي لاختياراتك الحالية:',
+        lblBudget: 'اكتب السعر / الميزانية التي تقترحها (لا تقل عن الحد الأدنى):',
+        sendBtnText: 'إرسال الطلب عبر واتساب الآن',
+        footerText: '© كود ويب (Code Web) — تصميم وتطوير مواقع احترافية بسرعة وجودة عالية.',
+        sumMode: 'نوع الطلب:',
+        sumType: 'نوع الموقع:',
+        sumFeatures: 'المميزات المختارة:',
+        sumPublish: 'طريقة النشر:',
+        noneFeatures: 'بدون إضافات',
+        minTagPrefix: 'يبدأ من',
+        addTagPrefix: '+',
+        errTooLow: 'عفواً، أقل ميزانية متاحة لاختياراتك الحالية هي',
+        errEmptyName: 'من فضلك اكتب اسمك أو اسم المشروع أولاً.'
+      },
+      en: {
+        langBtn: 'عربي',
+        brandTitle: 'Code Web | كود ويب',
+        heroBadge: 'Request a Live Demo Before Buying',
+        heroTitle: 'Build Your Custom Website & Name Your Budget',
+        heroSubtitle: 'Select your website type and features, set your own price above the smart minimum, and request a working Demo or full Google publishing via WhatsApp.',
+        heroCta1: 'Start Customizing Now',
+        heroCta2: 'Request a Demo First',
+        step1Title: 'How would you like to start?',
+        step2Title: 'Choose Your Website Type',
+        step3Title: 'Select Extra Features (Each feature adjusts the minimum budget)',
+        step4Title: 'Hosting & Google Publishing',
+        step5Title: 'Your Project Details',
+        lblName: 'Your Name or Business / Brand Name',
+        phName: 'e.g. Al-Noor Trading Co.',
+        lblDesc: 'Briefly describe your website idea, sections, or preferred colors',
+        phDesc: 'e.g. I need a site to showcase my services with a direct WhatsApp button...',
+        summaryHeading: 'Order Summary & Budget',
+        minPriceLabel: 'Minimum fair budget for your selections:',
+        lblBudget: 'Enter your proposed price / budget (must meet minimum):',
+        sendBtnText: 'Send Order via WhatsApp Now',
+        footerText: '© Code Web (كود ويب) — Fast, Modern Website Design & Development.',
+        sumMode: 'Order Mode:',
+        sumType: 'Website Type:',
+        sumFeatures: 'Selected Features:',
+        sumPublish: 'Publishing:',
+        noneFeatures: 'None',
+        minTagPrefix: 'Starts at',
+        addTagPrefix: '+',
+        errTooLow: 'Sorry, the minimum budget for your current selections is',
+        errEmptyName: 'Please enter your name or project name first.'
+      }
+    };
+
+    let state = {
+      lang: 'ar',
+      currency: 'EGP',
+      mode: 'demo',
+      siteType: 'landing',
+      features: new Set(['whatsapp_order']),
+      publishMode: 'we_publish'
+    };
+
+    function convertAmount(egpAmount) {
+      const cfg = CONFIG.rates[state.currency];
+      const raw = egpAmount * cfg.rate;
+      const step = cfg.roundTo;
+      return Math.max(step, Math.ceil(raw / step) * step);
+    }
+
+    function formatMoney(amount) {
+      const cfg = CONFIG.rates[state.currency];
+      return state.lang === 'ar'
+        ? `${amount} ${cfg.symbolAr}`
+        : `${cfg.symbolEn} ${amount}`;
+    }
+
+    function calculateMinEgp() {
+      const typeObj = DATA.siteTypes.find(t => t.id === state.siteType);
+      const pubObj = DATA.publishModes.find(p => p.id === state.publishMode);
+      let total = (typeObj ? typeObj.minEgp : 250) + (pubObj ? pubObj.addEgp : 0);
+      state.features.forEach(fid => {
+        const f = DATA.features.find(item => item.id === fid);
+        if (f) total += f.addEgp;
+      });
+      return total;
+    }
+
+    function selectOrderMode(modeId) {
+      state.mode = modeId;
+      renderAll();
+    }
+
+    function renderAll() {
+      const t = TEXT[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('langToggle').textContent = t.langBtn;
+      document.getElementById('brandTitle').textContent = t.brandTitle;
+      document.getElementById('heroBadge').textContent = t.heroBadge;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+      document.getElementById('heroCta1').textContent = t.heroCta1;
+      document.getElementById('heroCta2').textContent = t.heroCta2;
+      document.getElementById('step1Title').textContent = t.step1Title;
+      document.getElementById('step2Title').textContent = t.step2Title;
+      document.getElementById('step3Title').textContent = t.step3Title;
+      document.getElementById('step4Title').textContent = t.step4Title;
+      document.getElementById('step5Title').textContent = t.step5Title;
+      document.getElementById('lblName').textContent = t.lblName;
+      document.getElementById('clientName').placeholder = t.phName;
+      document.getElementById('lblDesc').textContent = t.lblDesc;
+      document.getElementById('projectDesc').placeholder = t.phDesc;
+      document.getElementById('summaryHeading').textContent = t.summaryHeading;
+      document.getElementById('minPriceLabel').textContent = t.minPriceLabel;
+      document.getElementById('lblBudget').textContent = t.lblBudget;
+      document.getElementById('sendBtnText').textContent = t.sendBtnText;
+      document.getElementById('footerText').textContent = t.footerText;
+
+      // Render Modes
+      const modeContainer = document.getElementById('modeOptions');
+      modeContainer.innerHTML = DATA.modes.map(m => `
+        <div class="option-item ${state.mode === m.id ? 'selected' : ''}" onclick="selectOrderMode('${m.id}')">
+          <h4>${state.lang === 'ar' ? m.titleAr : m.titleEn}</h4>
+          <p>${state.lang === 'ar' ? m.descAr : m.descEn}</p>
+          <span class="min-tag">${state.lang === 'ar' ? m.tagAr : m.tagEn}</span>
+        </div>
+      `).join('');
+
+      // Render Site Types
+      const typeContainer = document.getElementById('siteTypeOptions');
+      typeContainer.innerHTML = DATA.siteTypes.map(item => `
+        <div class="option-item ${state.siteType === item.id ? 'selected' : ''}" onclick="state.siteType='${item.id}'; renderAll();">
+          <h4>${state.lang === 'ar' ? item.titleAr : item.titleEn}</h4>
+          <p>${state.lang === 'ar' ? item.descAr : item.descEn}</p>
+          <span class="min-tag">${t.minTagPrefix} ${formatMoney(convertAmount(item.minEgp))}</span>
+        </div>
+      `).join('');
+
+      // Render Features
+      const featContainer = document.getElementById('featuresList');
+      featContainer.innerHTML = DATA.features.map(f => {
+        const checked = state.features.has(f.id);
+        return `
+          <label class="feature-box ${checked ? 'checked' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFeature('${f.id}')">
+            <div class="feature-info">
+              <strong>${state.lang === 'ar' ? f.ar : f.en}</strong>
+              <span>${t.addTagPrefix} ${formatMoney(convertAmount(f.addEgp))}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      // Render Publish Modes
+      const pubContainer = document.getElementById('publishOptions');
+      pubContainer.innerHTML = DATA.publishModes.map(p => `
+        <div class="option-item ${state.publishMode === p.id ? 'selected' : ''}" onclick="state.publishMode='${p.id}'; renderAll();">
+          <h4>${state.lang === 'ar' ? p.titleAr : p.titleEn}</h4>
+          <p>${state.lang === 'ar' ? p.descAr : p.descEn}</p>
+          <span class="min-tag">${p.addEgp > 0 ? `${t.addTagPrefix} ${formatMoney(convertAmount(p.addEgp))}` : (state.lang === 'ar' ? 'مجاناً' : 'Free')}</span>
+        </div>
+      `).join('');
+
+      // Update Summary & Minimum Budget
+      const minConverted = convertAmount(calculateMinEgp());
+      document.getElementById('minPriceDisplay').textContent = formatMoney(minConverted);
+
+      const budgetInput = document.getElementById('clientBudget');
+      budgetInput.min = minConverted;
+      if (!budgetInput.value || Number(budgetInput.value) < minConverted) {
+        budgetInput.value = minConverted;
+      }
+
+      const modeObj = DATA.modes.find(m => m.id === state.mode);
+      const typeObj = DATA.siteTypes.find(x => x.id === state.siteType);
+      const pubObj = DATA.publishModes.find(p => p.id === state.publishMode);
+      const selectedFeatNames = DATA.features
+        .filter(f => state.features.has(f.id))
+        .map(f => state.lang === 'ar' ? f.ar : f.en);
+
+      document.getElementById('summaryList').innerHTML = `
+        <li><span>${t.sumMode}</span><strong>${state.lang === 'ar' ? modeObj.titleAr : modeObj.titleEn}</strong></li>
+        <li><span>${t.sumType}</span><strong>${state.lang === 'ar' ? typeObj.titleAr : typeObj.titleEn}</strong></li>
+        <li><span>${t.sumPublish}</span><strong>${state.lang === 'ar' ? pubObj.titleAr : pubObj.titleEn}</strong></li>
+        <li><span>${t.sumFeatures}</span><strong>${selectedFeatNames.length ? selectedFeatNames.join('، ') : t.noneFeatures}</strong></li>
+      `;
+
+      document.getElementById('budgetError').style.display = 'none';
+    }
+
+    function toggleFeature(id) {
+      if (state.features.has(id)) {
+        state.features.delete(id);
+      } else {
+        state.features.add(id);
+      }
+      renderAll();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      renderAll();
+    });
+
+    document.getElementById('currencySelect').addEventListener('change', (e) => {
+      state.currency = e.target.value;
+      document.getElementById('clientBudget').value = '';
+      renderAll();
+    });
+
+    document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+      const t = TEXT[state.lang];
+      const errBox = document.getElementById('budgetError');
+      const nameVal = document.getElementById('clientName').value.trim();
+      const descVal = document.getElementById('projectDesc').value.trim();
+      const minAllowed = convertAmount(calculateMinEgp());
+      const userPrice = Number(document.getElementById('clientBudget').value);
+
+      if (!nameVal) {
+        errBox.textContent = t.errEmptyName;
+        errBox.style.display = 'block';
+        document.getElementById('clientName').focus();
+        return;
+      }
+
+      if (!userPrice || userPrice < minAllowed) {
+        errBox.textContent = `${t.errTooLow} ${formatMoney(minAllowed)}`;
+        errBox.style.display = 'block';
+        document.getElementById('clientBudget').focus();
+        return;
+      }
+
+      errBox.style.display = 'none';
+
+      const modeObj = DATA.modes.find(m => m.id === state.mode);
+      const typeObj = DATA.siteTypes.find(x => x.id === state.siteType);
+      const pubObj = DATA.publishModes.find(p => p.id === state.publishMode);
+      const feats = DATA.features
+        .filter(f => state.features.has(f.id))
+        .map(f => `- ${state.lang === 'ar' ? f.ar : f.en}`)
+        .join('\n');
+
+      const message = state.lang === 'ar'
+        ? `مرحباً *كود ويب (Code Web)* 👋\nأرغب في طلب تصميم موقع جديد بالتفاصيل التالية:\n\n` +
+          `📌 *نوع الطلب:* ${modeObj.titleAr}\n` +
+          `👤 *الاسم / المشروع:* ${nameVal}\n` +
+          `🌐 *نوع الموقع:* ${typeObj.titleAr}\n` +
+          `✨ *المميزات المطلوبة:*\n${feats || '- بدون إضافات'}\n` +
+          `🚀 *النشر والاستضافة:* ${pubObj.titleAr}\n` +
+          `💰 *الحد الأدنى المحسوب:* ${formatMoney(minAllowed)}\n` +
+          `💵 *الميزانية المقترحة مني:* ${formatMoney(userPrice)}\n` +
+          (descVal ? `📝 *تفاصيل إضافية:* ${descVal}\n` : '')
+        : `Hello *Code Web (كود ويب)* 👋\nI would like to request a website with the following details:\n\n` +
+          `📌 *Order Mode:* ${modeObj.titleEn}\n` +
+          `👤 *Name / Business:* ${nameVal}\n` +
+          `🌐 *Website Type:* ${typeObj.titleEn}\n` +
+          `✨ *Selected Features:*\n${feats || '- None'}\n` +
+          `🚀 *Publishing:* ${pubObj.titleEn}\n` +
+          `💰 *Calculated Minimum:* ${formatMoney(minAllowed)}\n` +
+          `💵 *My Proposed Budget:* ${formatMoney(userPrice)}\n` +
+          (descVal ? `📝 *Additional Notes:* ${descVal}\n` : '');
+
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
